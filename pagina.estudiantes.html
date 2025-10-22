@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+	<link rel="shortcut icon" href="favicon.jpg" type="image/x-icon">
+	<link rel="stylesheet" href="cl.estudiantes.css">
+	<title>Portal Estudiante - Horas Sociales</title>
+</head>
+<body>
+	<!-- SIDEBAR -->
+	<section id="sidebar">
+		<a href="#" class="brand">
+			<i class='bx bxs-graduation'></i>
+			<span class="text">Horas Sociales</span>
+		</a>
+		<ul class="side-menu top">
+			<li class="active">
+				<a href="#">
+					<i class='bx bxs-dashboard'></i>
+					<span class="text">Mi Dashboa  </span>
+				</a>
+			</li>
+			<li>
+				<a href="#">
+					<i class='bx bxs-calendar'></i>
+					<span class="text">Mis Actividades</span>
+				</a>
+			</li>
+			<li>
+				<a href="#">
+					<i class='bx bxs-time'></i>
+					<span class="text">Registro de Horas</span>
+				</a>
+			</li>
+			<li>
+				<a href="#">
+					<i class='bx bxs-file'></i>
+					<span class="text">Evidencias</span>
+				</a>
+			</li>
+			<li>
+				<a href="#">
+					<i class='bx bxs-user'></i>
+					<span class="text">Mi Supervisor</span>
+				</a>
+			</li>
+		</ul>
+		<ul class="side-menu bottom">
+			<li>
+				<a href="#">
+					<i class='bx bxs-cog'></i>
+					<span class="text">Configuración</span>
+				</a>
+			</li>
+			<li>
+				<a href="#" class="logout" onclick="cerrarSesion(event)">
+					<i class='bx bx-power-off'></i>
+					<span class="text">Cerrar Sesión</span>
+				</a>
+			</li>
+		</ul>
+	</section>
+
+	<!-- CONTENT -->
+	<section id="content">
+		<!-- NAVBAR -->
+		<nav>
+			<i class='bx bx-menu'></i>
+			<a href="#" class="profile">
+				<img src="https://placehold.co/100x100/3b82f6/ffffff?text=ES" alt="Profile">
+				<span id="studentName">Usuario</span>
+			</a>
+			<div class="profile-menu" id="profileMenu">
+				<ul>
+					<li><a href="#"><i class='bx bx-user'></i> Mi Perfil</a></li>
+					<li><a href="#"><i class='bx bx-cog'></i> Configuración</a></li>
+					<li><a href="#" class="logout-link" onclick="cerrarSesion(event)">
+						<i class='bx bx-power-off'></i> Cerrar Sesión</a>
+					</li>
+				</ul>
+			</div>
+		</nav>
+
+		<!-- MAIN -->
+		<main>
+			<!-- STUDENT INFO HEADER -->
+			<div class="student-info">
+				<h2 id="welcomeName">¡Bienvenido!</h2>
+				<p id="studentDetails">Cargando información...</p>
+			</div>
+
+			<!-- STATS CARDS -->
+			<div class="stats-grid">
+				<div class="stat-card hours">
+					<i class='bx bxs-time'></i>
+					<div class="info">
+						<h3 id="horasAcumuladas">0</h3>
+						<p>Horas Acumuladas</p>
+					</div>
+				</div>
+				<div class="stat-card activities">
+					<i class='bx bxs-calendar-check'></i>
+					<div class="info">
+						<h3 id="totalActividades">0</h3>
+						<p>Actividades Realizadas</p>
+					</div>
+				</div>
+				<div class="stat-card progress">
+					<i class='bx bxs-trophy'></i>
+					<div class="info">
+						<h3 id="horasRestantes">0</h3>
+						<p>Horas Restantes</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- PROGRESS BAR -->
+			<div class="progress-container">
+				<h3>Progreso de Horas Sociales</h3>
+				<div class="progress-bar">
+					<div class="progress-fill" id="progressBar" style="width: 0%;">0%</div>
+				</div>
+				<p style="margin-top: 8px; color: var(--grey); font-size: 14px;">
+					Has completado <strong id="progressText">0 de 0 horas</strong> requeridas
+				</p>
+			</div>
+
+			<!-- DATA SECTION -->
+			<div class="data-section">
+				<!-- RECENT ACTIVITIES -->
+				<div class="data-card">
+					<div class="head">
+						<h3>Actividades Recientes</h3>
+						<i class='bx bx-filter'></i>
+					</div>
+					<table>
+						<thead>
+							<tr>
+								<th>Actividad</th>
+								<th>Fecha</th>
+								<th>Horas</th>
+								<th>Estado</th>
+							</tr>
+						</thead>
+						<tbody id="actividadesTable">
+							<tr>
+								<td colspan="4" style="text-align: center; padding: 24px; color: var(--grey);">
+									No hay actividades registradas
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<!-- SUPERVISOR INFO -->
+				<div class="data-card">
+					<div class="head">
+						<h3>Mi Supervisor</h3>
+					</div>
+					<div style="padding: 24px;">
+						<div class="supervisor-info">
+							<img src="https://placehold.co/100x100/8b5cf6/ffffff?text=S" alt="Supervisor">
+							<div class="details">
+								<h4 id="supervisorName">Sin asignar</h4>
+								<p id="supervisorCargo">-</p>
+								<div class="contact">
+									<a href="#"><i class='bx bx-envelope'></i> <span id="supervisorEmail">-</span></a>
+								</div>
+								<div class="contact">
+									<a href="#"><i class='bx bx-phone'></i> <span id="supervisorPhone">-</span></a>
+								</div>
+							</div>
+						</div>
+						<div style="margin-top: 20px; padding: 16px; background: rgba(59, 130, 246, .05); border-radius: 8px;">
+							<p style="color: var(--grey); font-size: 14px; margin-bottom: 8px;">
+								<strong>Horario de Atención:</strong>
+							</p>
+							<p style="color: var(--grey); font-size: 14px;" id="supervisorSchedule">
+								-
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- UPCOMING ACTIVITIES -->
+			<div class="data-card">
+				<div class="head">
+					<h3>Próximas Actividades</h3>
+					<i class='bx bx-calendar-plus'></i>
+				</div>
+				<table>
+					<thead>
+						<tr>
+							<th>Actividad</th>
+							<th>Fecha Inicio</th>
+							<th>Fecha Fin</th>
+							<th>Lugar</th>
+							<th>Horas</th>
+						</tr>
+					</thead>
+					<tbody id="proximasTable">
+						<tr>
+							<td colspan="5" style="text-align: center; padding: 24px; color: var(--grey);">
+								No hay actividades próximas disponibles
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</main>
+	</section>
+
+	<!-- Script para cerrar sesión -->
+	<script>
+		function cerrarSesion(event) {
+			event.preventDefault();
+			// Si usas localStorage para guardar sesión, puedes limpiarlo aquí:
+			// localStorage.clear();
+			// Redireccionar al inicio
+			window.location.href ="pagina_principal.html";
+		}
+	</script>
+
+	<!-- Tu script principal -->
+	<script src="estudiantes.js"></script>
+</body>
+</html>
