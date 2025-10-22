@@ -251,6 +251,24 @@ try {
     echo "<br><br>";
     echo "<h3>🔍 Verificar en la base de datos:</h3>";
     echo "<p>Ejecuta esta consulta en phpMyAdmin:</p>";
+
+    // Después de: $conexion->commit();
+
+if ($USER_TYPE == "STUDENT") {
+    header("Location: pagina.estudiantes.html"); // Cambia por la URL correcta
+    exit();
+} elseif ($USER_TYPE == "TEACHER") {
+    header("Location: portal_profesor.html"); // Cambia según corresponda
+    exit();
+} elseif ($USER_TYPE == "ADMIN") {
+    header("Location: portal_admin.html"); // Cambia si tienes esta página
+    exit();
+}
+
+// Si no se redirige, muestra mensaje (opcional)
+echo "<h2 style='color: green;'>✅ ¡REGISTRO EXITOSO!</h2>";
+// resto de la salida HTML
+
     
     if ($USER_TYPE == "STUDENT") {
         echo "<pre>SELECT * FROM estudiante WHERE id_estudiante = '$fk_estudiante';
